@@ -1,0 +1,1 @@
+{"provider":"psi","endpoint":"psi","ok":true,"input":{"url":"https://example.com/","strategy":"mobile"},"lighthouse":{"performance":0.91,"accessibility":0.98,"best_practices":0.93,"seo":0.88}}

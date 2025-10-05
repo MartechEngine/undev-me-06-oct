@@ -1,0 +1,45 @@
+name: rag-api smoke
+
+on:
+  pull_request:
+    paths:
+      - 'rag-api/**'
+      - 'docker-compose.dev.yml'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build rag-api image
+        run: |
+          docker compose -f docker-compose.dev.yml build rag-api
+
+      - name: Start Postgres and rag-api
+        run: |
+          docker compose -f docker-compose.dev.yml up -d postgres rag-api
+
+      - name: Wait for rag-api readyz
+        run: |
+          for i in {1..60}; do
+            if curl -sf http://localhost:8100/readyz >/dev/null; then
+              echo "rag-api ready"; exit 0; fi; sleep 2; done; exit 1
+
+      - name: Run migrations
+        run: |
+          docker compose -f docker-compose.dev.yml exec -T rag-api alembic upgrade head
+
+      - name: Check status endpoint
+        run: |
+          curl -sSf http://localhost:8100/status | jq .
+
+      - name: Check metrics endpoint
+        run: |
+          curl -sSf http://localhost:8100/metrics | head -n 20

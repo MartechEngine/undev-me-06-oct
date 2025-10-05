@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+structlog
+sqlalchemy>=2.0
+psycopg2-binary
+pgvector
+pydantic
+pydantic-settings
+python-dotenv
+httpx[http2]
+langchain
+langchain-community
+langgraph
+langchain-text-splitters
+prometheus-client
+alembic

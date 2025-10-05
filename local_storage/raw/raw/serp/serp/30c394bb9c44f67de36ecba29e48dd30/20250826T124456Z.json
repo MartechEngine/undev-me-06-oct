@@ -1,0 +1,1 @@
+{"provider":"serp","endpoint":"serp","ok":true,"input":{"q":"force refresh test unique","engine":"google","location":"US"},"results":[{"title":"Result 1 for force refresh test unique","url":"https://example.com/1"},{"title":"Result 2 for force refresh test unique","url":"https://example.com/2"},{"title":"Result 3 for force refresh test unique","url":"https://example.com/3"}]}

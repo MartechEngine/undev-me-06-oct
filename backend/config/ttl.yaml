@@ -1,0 +1,13 @@
+providers:
+  psi:
+    ttl: 24h
+  serp:
+    ttl: 5d
+  gsc:
+    ttl: 24h
+  keywords:
+    ttl: 14d
+  backlinks:
+    ttl: 14d
+  local:
+    ttl: 24h

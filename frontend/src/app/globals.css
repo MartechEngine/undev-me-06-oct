@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 224 71% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 71% 5%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 223 47% 11%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 224 71% 4%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 180 100% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 180 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 38% 10%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 224 71% 8%;
+    --sidebar-ring: 180 100% 35%;
+
+    /* Gradient tokens (centralized) */
+    --gradient-teal-smooth: linear-gradient(
+      100deg,
+      #00d1ff 0%,   /* electric blue */
+      #22d3ee 20%,  /* cyan-400 */
+      #06b6d4 42%,  /* cyan-500 */
+      #14b8a6 68%,  /* teal-500 */
+      #10b981 100%  /* emerald-500 */
+    );
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 35%), hsl(180 100% 40%));
+    --shadow-elegant: 0 10px 30px -10px hsl(180 100% 35% / 0.3);
+    --shadow-glow: 0 0 40px hsl(180 100% 35% / 0.4);
+  }
+
+  /* Perceptually uniform override for modern browsers */
+  @supports (color: oklch(0 0 0)) {
+    :root {
+      --gradient-teal-smooth: linear-gradient(
+        100deg,
+        oklch(0.88 0.15 240) 0%,   /* electric blue */
+        oklch(0.86 0.15 225) 22%,  /* vivid cyan */
+        oklch(0.84 0.13 210) 46%,  /* cyan-teal */
+        oklch(0.82 0.14 196) 72%,  /* teal */
+        oklch(0.80 0.14 180) 100%  /* emerald */
+      );
+    }
+  }
+
+  .dark {
+    /* Keep variables identical to :root to ensure dark mode parity */
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 224 71% 4%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 180 100% 35%;
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 180 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 38% 10%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 224 71% 8%;
+    --sidebar-ring: 180 100% 35%;
+
+    /* In dark mode, use the centralized root gradient variables */
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 35%), hsl(180 100% 40%));
+    --shadow-elegant: 0 10px 30px -10px hsl(180 100% 35% / 0.3);
+    --shadow-glow: 0 0 40px hsl(180 100% 35% / 0.4);
+  }
+
+  /* Light theme overrides (from old-design) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    --primary: 180 100% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 224 71% 4%;
+
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 225 14% 34%;
+
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 224 71% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 180 100% 30%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-primary: 180 100% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14.3% 95.9%;
+    --sidebar-accent-foreground: 224 71% 4%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 180 100% 30%;
+
+    /* Higher-contrast ramp for light theme */
+    --gradient-teal-smooth: linear-gradient(
+      100deg,
+      #00b8ff 0%,
+      #22d3ee 24%,
+      #06b6d4 50%,
+      #14b8a6 78%,
+      #10b981 100%
+    );
+  }
+
+  /* Scope teal heading styles to appropriate contexts (hero titles, main headings) */
+  /* Avoid applying to all h1 elements globally to prevent clashes in modals/forms */
+  .hero-title h1,
+  .page-title h1,
+  .dashboard-title,
+  main h1:not(.form-title):not(.modal-title),
+  .content h1:not(.form-title):not(.modal-title) {
+    color: hsl(var(--primary));
+  }
+
+  /* Keep specific overrides for contexts where teal should not be used */
+  .modal h1,
+  .form h1,
+  form h1,
+  dialog h1 {
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer base {
+  /* Set default border color and selection styling using raw CSS to avoid v4 utility issues */
+  * {
+    border-color: hsl(var(--border));
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
+    background-image: radial-gradient(
+      circle at bottom center,
+      hsl(180 100% 50% / 0.15) 0%,
+      hsl(224 71% 4% / 0) 70%
+    );
+    background-attachment: fixed;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Light mode adjustments for the radial background */
+  .light body {
+    background-image: radial-gradient(
+      circle at bottom center,
+      hsl(180 100% 35% / 0.08) 0%,
+      hsl(0 0% 100% / 0) 70%
+    );
+  }
+}
+
+@layer utilities {
+  /* Global dropdown/popover surface: match old Node.js frontend (fully opaque token color) */
+  :where(.bg-popover) {
+    background-color: hsl(var(--popover) / 1) !important;
+  }
+
+  /* Strong, consistent surface for all overlay cards (dropdowns, popovers, selects) */
+  .dropdown-surface {
+    background-color: hsl(var(--popover));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.02);
+  }
+
+  /* Enhanced Glass Surface System - Theme-aware overlays for better contrast */
+  .glass-card {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.05);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.1),
+      0 0 10px 1px hsl(var(--primary) / 0.05),
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .glass-card:hover {
+    backdrop-filter: blur(16px);
+    background-color: hsl(var(--background) / 0.08);
+    border-color: hsl(var(--border) / 0.7);
+    box-shadow:
+      0 6px 25px -3px hsl(var(--foreground) / 0.15),
+      0 0 15px 2px hsl(var(--primary) / 0.08);
+  }
+
+  /* Light theme glass card - higher contrast surface */
+  .light .glass-card {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.9);
+    border: 1px solid hsl(var(--border) / 0.8);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.08),
+      0 0 10px 1px hsl(var(--primary) / 0.03),
+      0 4px 6px -1px hsl(var(--foreground) / 0.08),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+  }
+
+  .light .glass-card:hover {
+    backdrop-filter: blur(16px);
+    background-color: hsl(var(--background) / 0.95);
+    border-color: hsl(var(--border));
+    box-shadow:
+      0 6px 25px -3px hsl(var(--foreground) / 0.12),
+      0 0 15px 2px hsl(var(--primary) / 0.05);
+  }
+
+  .glass-nav {
+    backdrop-filter: blur(0px);
+    background-color: hsl(var(--card));
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3), 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  @media (min-width: 768px) {
+    .glass-nav {
+      backdrop-filter: blur(24px);
+    }
+  }
+
+  /* Light mode glass nav */
+  .light .glass-nav {
+    backdrop-filter: blur(0px);
+    background-color: hsl(var(--card));
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (min-width: 768px) {
+    .light .glass-nav {
+      backdrop-filter: blur(24px);
+    }
+  }
+
+  .glass-button {
+    backdrop-filter: blur(4px);
+    background-color: hsl(var(--background) / 0.10);
+    border: 1px solid hsl(var(--border) / 0.60);
+    color: hsl(var(--foreground));
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow:
+      0 2px 10px -1px hsl(var(--foreground) / 0.12),
+      0 0 5px 1px hsl(var(--primary) / 0.04);
+  }
+
+  .glass-button:hover {
+    background-color: hsl(var(--background) / 0.15);
+    border-color: hsl(var(--border) / 0.80);
+  }
+
+  /* Light mode glass button - enhanced contrast */
+  .light .glass-button {
+    backdrop-filter: blur(4px);
+    background-color: hsl(var(--foreground) / 0.06);
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    transition: all 0.2s;
+    box-shadow:
+      0 2px 10px -1px hsl(var(--foreground) / 0.10),
+      0 0 5px 1px hsl(var(--primary) / 0.04);
+  }
+
+  .light .glass-button:hover {
+    background-color: hsl(var(--foreground) / 0.08);
+    border-color: hsl(var(--border));
+  }
+
+  .text-gradient {
+    background-clip: text;
+    color: transparent;
+    background-image: var(--gradient-teal-smooth);
+    background-size: 200% 200%;
+    background-position: 0 50%;
+  }
+
+  .btn-primary {
+    background-color: hsl(var(--primary) / 0.9);
+    color: hsl(var(--primary-foreground));
+    font-weight: 500;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: var(--shadow-elegant), 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .btn-primary:hover {
+    background-color: hsl(var(--primary));
+  }
+
+  .btn-secondary {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border));
+    transition: colors 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: hsl(var(--foreground));
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition: colors 0.2s;
+  }
+
+  .btn-ghost:hover {
+    background-color: hsl(var(--accent) / 0.5);
+  }
+
+  .bg-smooth-teal {
+    background-image: var(--gradient-teal-smooth);
+    background-size: 240% 240%;
+    background-position: 30% 50%;
+  }
+
+  /* Dashboard Surface Tokens - Consistent card treatments across the application */
+  .dashboard-card-primary {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.05);
+    border: 1px solid hsl(var(--primary) / 0.2);
+    border-radius: var(--radius);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.1),
+      0 0 10px 1px hsl(var(--primary) / 0.05),
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    padding: 1.5rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dashboard-card-secondary {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.05);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: var(--radius);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.1),
+      0 0 10px 1px hsl(var(--primary) / 0.05),
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    padding: 1.5rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dashboard-card-compact {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.05);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: var(--radius);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.1),
+      0 0 10px 1px hsl(var(--primary) / 0.05),
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    padding: 1rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dashboard-card-hero {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.05);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: var(--radius);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.1),
+      0 0 10px 1px hsl(var(--primary) / 0.05),
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    padding: 2rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dashboard-card-metric {
+    backdrop-filter: blur(12px);
+    background-color: hsl(var(--background) / 0.05);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: var(--radius);
+    box-shadow:
+      0 4px 20px -2px hsl(var(--foreground) / 0.1),
+      0 0 10px 1px hsl(var(--primary) / 0.05),
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    padding: 1.25rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dashboard-card-widget {
+    border: 1px solid hsl(var(--border) / 0.5);
+    background-color: hsl(var(--card) / 0.5);
+    backdrop-filter: blur(0.5rem);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dashboard-card-outline {
+    border: 1px solid hsl(var(--border) / 0.5);
+    background-color: hsl(var(--card) / 0.3);
+    backdrop-filter: blur(0.5rem);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+}
+
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}

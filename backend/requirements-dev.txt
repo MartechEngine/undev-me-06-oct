@@ -1,0 +1,52 @@
+# Development and Testing Dependencies
+
+# Code Quality & Linting
+ruff>=0.1.0
+black>=23.0.0
+isort>=5.12.0
+mypy>=1.5.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+httpx>=0.24.0  # For testing FastAPI endpoints
+factory-boy>=3.3.0  # For test data generation
+
+# Database Testing
+pytest-postgresql>=5.0.0
+sqlalchemy-utils>=0.41.0
+
+# Security & Vulnerability Scanning
+bandit>=1.7.5
+safety>=2.3.0
+pip-audit>=2.6.0
+
+# Documentation
+sphinx>=7.1.0
+sphinx-rtd-theme>=1.3.0
+
+# Development Tools
+pre-commit>=3.4.0
+watchdog>=3.0.0  # For file watching in dev mode
+ipython>=8.15.0  # Better REPL
+rich>=13.5.0  # Better terminal output
+
+# Docker & Infrastructure
+# hadolint: install via host tooling or CI job; excluded from container pip deps due to Py3.9 wheel availability
+
+# API Documentation
+# redoc-cli is a Node CLI; use FastAPI's built-in ReDoc UI or FE docs tooling; omitted from pip deps
+
+# Performance & Profiling
+py-spy>=0.3.14
+memory-profiler>=0.61.0
+
+# Additional Testing Utilities
+freezegun>=1.2.2  # Time mocking
+responses>=0.23.0  # HTTP mocking
+faker>=19.6.0  # Fake data generation
+
+# Vector Database Support
+pgvector>=0.2.4  # PostgreSQL vector extension support

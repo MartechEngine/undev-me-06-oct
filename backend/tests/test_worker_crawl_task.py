@@ -1,0 +1,66 @@
+from decimal import Decimal
+from uuid import uuid4
+
+from app.db.session import SessionLocal, engine
+from app.db.base import Base  # registers all models
+from app.auth import actions
+from app.crud.credit import add_ledger_entry, get_credit_balance
+from app.crud import project as project_crud
+from app.worker.crawl import fetch_crawl
+
+
+def test_crawl_task_force_refresh_and_cache_reuse():
+    # Ensure schema exists for this ephemeral test DB
+    Base.metadata.create_all(bind=engine)
+    with SessionLocal() as db:
+        unique_email = f"crawl-{uuid4().hex[:8]}@example.com"
+        user = actions.get_user_by_email(db, email=unique_email)
+        if not user:
+            user = actions.create_user(
+                db,
+                user=__import__("app.schemas.user", fromlist=["UserCreate"]).UserCreate(email=unique_email, password="secret"),
+            )
+        # Baseline + seed credits (be resilient to any pre-existing ledger entries)
+        start_bal = get_credit_balance(db, user_id=user.id)
+        add_ledger_entry(db, user_id=user.id, amount=Decimal(100), transaction_type="bonus", description="seed")
+        proj_id = project_crud.create_project(db, user_id=user.id, name="Crawl").id
+
+        # First fetch with force_refresh -> should hit provider and consume credits
+        out1 = fetch_crawl.run(
+            user_email=user.email,
+            project_id=proj_id,
+            envelope_id="env-crawl-1",
+            url="https://example.com/",
+            depth=1,
+            force_refresh=True,
+        )
+        assert out1["ttl"].get("x-cache-source") == "provider"
+        assert out1["payload"]
+        bal1 = get_credit_balance(db, user_id=user.id)
+        assert bal1 < (start_bal + Decimal("100"))
+
+        # Second fetch without force -> should use cache, no additional debit
+        out2 = fetch_crawl.run(
+            user_email=user.email,
+            project_id=proj_id,
+            envelope_id="env-crawl-1",
+            url="https://example.com/",
+            depth=1,
+            force_refresh=False,
+        )
+        assert out2["ttl"].get("x-cache-source") in ("cache", "cache-stale")
+        bal2 = get_credit_balance(db, user_id=user.id)
+        assert bal2 == bal1
+
+        # Third fetch with force -> provider again, consumes more credits
+        out3 = fetch_crawl.run(
+            user_email=user.email,
+            project_id=proj_id,
+            envelope_id="env-crawl-1",
+            url="https://example.com/",
+            depth=1,
+            force_refresh=True,
+        )
+        assert out3["ttl"].get("x-cache-source") == "provider"
+        bal3 = get_credit_balance(db, user_id=user.id)
+        assert bal3 < bal2

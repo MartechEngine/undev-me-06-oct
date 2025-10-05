@@ -1,0 +1,115 @@
+name: Preview Environment
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [develop, main]
+
+env:
+  NODE_VERSION: '18'
+  PYTHON_VERSION: '3.9'
+  GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  GCP_REGION: 'us-central1'
+
+jobs:
+  setup-preview:
+    name: Setup Preview Environment
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v1
+      with:
+        workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+        service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+    - name: Set up gcloud SDK
+      uses: google-github-actions/setup-gcloud@v1
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Build backend image for preview
+      uses: docker/build-push-action@v5
+      with:
+        context: ./backend
+        file: ./backend/Dockerfile
+        push: true
+        tags: gcr.io/${{ env.GCP_PROJECT_ID }}/martech-engine-backend:pr-${{ github.event.pull_request.number }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+    - name: Build frontend image for preview
+      uses: docker/build-push-action@v5
+      with:
+        context: ./frontend
+        file: ./frontend/Dockerfile
+        push: true
+        tags: gcr.io/${{ env.GCP_PROJECT_ID }}/martech-engine-frontend:pr-${{ github.event.pull_request.number }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+    - name: Deploy preview environment to GKE
+      run: |
+        PR_NUMBER=${{ github.event.pull_request.number }}
+        gcloud container clusters get-credentials martech-engine-gke-staging --region ${{ env.GCP_REGION }} --project ${{ env.GCP_PROJECT_ID }}
+        kubectl create namespace pr-$PR_NUMBER --dry-run=client -o yaml | kubectl apply -f -
+        # Apply Helm chart or Kubernetes manifests for preview environment
+        helm upgrade --install pr-$PR_NUMBER ./infrastructure/helm/martech-engine \
+          --namespace pr-$PR_NUMBER \
+          --set backend.image="gcr.io/${{ env.GCP_PROJECT_ID }}/martech-engine-backend:pr-$PR_NUMBER" \
+          --set frontend.image="gcr.io/${{ env.GCP_PROJECT_ID }}/martech-engine-frontend:pr-$PR_NUMBER" \
+          --set environment="preview" \
+          --set domain="pr-$PR_NUMBER.preview.martech-engine.com"
+
+    - name: Wait for deployment readiness
+      run: |
+        PR_NUMBER=${{ github.event.pull_request.number }}
+        kubectl wait --for=condition=available --timeout=300s deployment/pr-$PR_NUMBER-backend -n pr-$PR_NUMBER
+        kubectl wait --for=condition=available --timeout=300s deployment/pr-$PR_NUMBER-frontend -n pr-$PR_NUMBER
+
+    - name: Comment preview URL on PR
+      uses: thollander/actions-comment-pull-request@v2
+      with:
+        message: |
+          Preview environment is ready!
+          Access it here: https://pr-${{ github.event.pull_request.number }}.preview.martech-engine.com
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  cleanup-preview:
+    name: Cleanup Preview Environment
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v1
+      with:
+        workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+        service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+    - name: Set up gcloud SDK
+      uses: google-github-actions/setup-gcloud@v1
+
+    - name: Delete preview environment from GKE
+      run: |
+        PR_NUMBER=${{ github.event.pull_request.number }}
+        gcloud container clusters get-credentials martech-engine-gke-staging --region ${{ env.GCP_REGION }} --project ${{ env.GCP_PROJECT_ID }}
+        helm uninstall pr-$PR_NUMBER -n pr-$PR_NUMBER || true
+        kubectl delete namespace pr-$PR_NUMBER || true
+
+    - name: Delete preview images from GCR
+      run: |
+        PR_NUMBER=${{ github.event.pull_request.number }}
+        gcloud container images delete gcr.io/${{ env.GCP_PROJECT_ID }}/martech-engine-backend:pr-$PR_NUMBER --force-delete-tags --quiet || true
+        gcloud container images delete gcr.io/${{ env.GCP_PROJECT_ID }}/martech-engine-frontend:pr-$PR_NUMBER --force-delete-tags --quiet || true

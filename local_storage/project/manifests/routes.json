@@ -1,0 +1,2876 @@
+2025-09-08 16:26:00 [info     ] Razorpay gateway initialized in MOCK mode
+2025-09-08 16:26:00 [info     ] Razorpay gateway initialized in MOCK mode
+2025-09-08 16:26:00 [info     ] PayPal gateway disabled in DEV mock mode
+{
+  "routes": [
+    {
+      "path": "/api/v1/auth/register",
+      "name": "register",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "auth"
+      ],
+      "endpoint": "app.api.v1.endpoints.auth.register"
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "name": "login",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "auth"
+      ],
+      "endpoint": "app.api.v1.endpoints.auth.login"
+    },
+    {
+      "path": "/api/v1/auth/verify/request",
+      "name": "request_verification",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "auth"
+      ],
+      "endpoint": "app.api.v1.endpoints.auth.request_verification"
+    },
+    {
+      "path": "/api/v1/auth/verify/confirm",
+      "name": "confirm_verification",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "auth"
+      ],
+      "endpoint": "app.api.v1.endpoints.auth.confirm_verification"
+    },
+    {
+      "path": "/api/v1/credits/balance",
+      "name": "read_credit_balance",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "credits"
+      ],
+      "endpoint": "app.api.v1.endpoints.credits.read_credit_balance"
+    },
+    {
+      "path": "/api/v1/credits/ledger",
+      "name": "read_credit_ledger",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "credits"
+      ],
+      "endpoint": "app.api.v1.endpoints.credits.read_credit_ledger"
+    },
+    {
+      "path": "/api/v1/credits/reserve",
+      "name": "reserve_credits",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "credits"
+      ],
+      "endpoint": "app.api.v1.endpoints.credits.reserve_credits"
+    },
+    {
+      "path": "/api/v1/credits/commit",
+      "name": "commit_credits",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "credits"
+      ],
+      "endpoint": "app.api.v1.endpoints.credits.commit_credits"
+    },
+    {
+      "path": "/api/v1/credits/consume",
+      "name": "consume_credits",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "credits"
+      ],
+      "endpoint": "app.api.v1.endpoints.credits.consume_credits"
+    },
+    {
+      "path": "/api/v1/credits/refund",
+      "name": "refund_credits",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "credits"
+      ],
+      "endpoint": "app.api.v1.endpoints.credits.refund_credits"
+    },
+    {
+      "path": "/api/v1/sse/stream",
+      "name": "stream",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "sse"
+      ],
+      "endpoint": "app.api.v1.endpoints.sse.stream"
+    },
+    {
+      "path": "/api/v1/sse/echo",
+      "name": "echo",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "sse"
+      ],
+      "endpoint": "app.api.v1.endpoints.sse.echo"
+    },
+    {
+      "path": "/api/v1/sse/projects/{project_id}/scans/{scan_id}/events",
+      "name": "scan_events",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "sse"
+      ],
+      "endpoint": "app.api.v1.endpoints.sse.scan_events"
+    },
+    {
+      "path": "/api/v1/projects/",
+      "name": "create_project",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "projects"
+      ],
+      "endpoint": "app.api.v1.endpoints.projects.create_project"
+    },
+    {
+      "path": "/api/v1/projects/",
+      "name": "list_projects",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "projects"
+      ],
+      "endpoint": "app.api.v1.endpoints.projects.list_projects"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}",
+      "name": "get_project",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "projects"
+      ],
+      "endpoint": "app.api.v1.endpoints.projects.get_project"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}",
+      "name": "update_project",
+      "methods": [
+        "PATCH"
+      ],
+      "tags": [
+        "projects"
+      ],
+      "endpoint": "app.api.v1.endpoints.projects.update_project"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/archive",
+      "name": "archive_project",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "projects"
+      ],
+      "endpoint": "app.api.v1.endpoints.projects.archive_project"
+    },
+    {
+      "path": "/api/v1/scans/{project_id}/scans/recent",
+      "name": "get_recent_scans",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "scans"
+      ],
+      "endpoint": "app.api.v1.endpoints.scans.get_recent_scans"
+    },
+    {
+      "path": "/api/v1/scans/{project_id}/scans/",
+      "name": "create_scan",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "scans"
+      ],
+      "endpoint": "app.api.v1.endpoints.scans.create_scan"
+    },
+    {
+      "path": "/api/v1/credit-packs/",
+      "name": "read_credit_packs",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "credit_packs"
+      ],
+      "endpoint": "app.api.v1.endpoints.credit_packs.read_credit_packs"
+    },
+    {
+      "path": "/api/v1/payments/order",
+      "name": "create_payment_order",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "payments"
+      ],
+      "endpoint": "app.api.v1.endpoints.payments.create_payment_order"
+    },
+    {
+      "path": "/api/v1/payments/webhook/{gateway}",
+      "name": "webhook",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "payments"
+      ],
+      "endpoint": "app.api.v1.endpoints.payments.webhook"
+    },
+    {
+      "path": "/api/v1/payments/gateways",
+      "name": "get_payment_gateways",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "payments"
+      ],
+      "endpoint": "app.api.v1.endpoints.payments.get_payment_gateways"
+    },
+    {
+      "path": "/api/v1/payments/verify/{gateway}",
+      "name": "verify_payment",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "payments"
+      ],
+      "endpoint": "app.api.v1.endpoints.payments.verify_payment"
+    },
+    {
+      "path": "/api/v1/users/me",
+      "name": "read_me",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "users"
+      ],
+      "endpoint": "app.api.v1.endpoints.users.read_me"
+    },
+    {
+      "path": "/api/v1/users/me",
+      "name": "update_me",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "users"
+      ],
+      "endpoint": "app.api.v1.endpoints.users.update_me"
+    },
+    {
+      "path": "/api/v1/invitations/",
+      "name": "create_invitation",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "invitations"
+      ],
+      "endpoint": "app.api.v1.endpoints.invitations.create_invitation"
+    },
+    {
+      "path": "/api/v1/invitations/",
+      "name": "list_sent_invitations",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "invitations"
+      ],
+      "endpoint": "app.api.v1.endpoints.invitations.list_sent_invitations"
+    },
+    {
+      "path": "/api/v1/invitations/{token}/accept",
+      "name": "accept_invitation",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "invitations"
+      ],
+      "endpoint": "app.api.v1.endpoints.invitations.accept_invitation"
+    },
+    {
+      "path": "/api/v1/reporting/",
+      "name": "get_report",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "reporting"
+      ],
+      "endpoint": "app.api.v1.endpoints.reporting.get_report"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/imports/backlinks.csv",
+      "name": "queue_backlinks_import",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "imports"
+      ],
+      "endpoint": "app.api.v1.endpoints.imports.queue_backlinks_import"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/imports/keywords.csv",
+      "name": "queue_keywords_import",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "imports"
+      ],
+      "endpoint": "app.api.v1.endpoints.imports.queue_keywords_import"
+    },
+    {
+      "path": "/api/v1/imports/{job_id}",
+      "name": "get_import_job",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "imports"
+      ],
+      "endpoint": "app.api.v1.endpoints.imports.get_import_job"
+    },
+    {
+      "path": "/api/v1/imports/{job_id}/events",
+      "name": "import_events",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "imports"
+      ],
+      "endpoint": "app.api.v1.endpoints.imports.import_events"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/scans/{scan_id}/manifest",
+      "name": "get_scan_manifest",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "artifacts"
+      ],
+      "endpoint": "app.api.v1.endpoints.artifacts.get_scan_manifest"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/assets/{asset_id}/signed-url",
+      "name": "get_asset_signed_url",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "artifacts"
+      ],
+      "endpoint": "app.api.v1.endpoints.artifacts.get_asset_signed_url"
+    },
+    {
+      "path": "/api/v1/budgets/reserve",
+      "name": "reserve_budget",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "budgets"
+      ],
+      "endpoint": "app.api.v1.endpoints.budgets.reserve_budget"
+    },
+    {
+      "path": "/api/v1/budgets/commit",
+      "name": "commit_budget",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "budgets"
+      ],
+      "endpoint": "app.api.v1.endpoints.budgets.commit_budget"
+    },
+    {
+      "path": "/api/v1/budgets/refund",
+      "name": "refund_budget",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "budgets"
+      ],
+      "endpoint": "app.api.v1.endpoints.budgets.refund_budget"
+    },
+    {
+      "path": "/api/v1/budgets/projects/{project_id}/{envelope_id}/events",
+      "name": "budget_events",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "budgets"
+      ],
+      "endpoint": "app.api.v1.endpoints.budgets.budget_events"
+    },
+    {
+      "path": "/api/v1/gateway/providers/{provider}/{endpoint}",
+      "name": "call_provider",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "gateway"
+      ],
+      "endpoint": "app.api.v1.endpoints.gateway.call_provider"
+    },
+    {
+      "path": "/api/v1/ai-competitors/suggest",
+      "name": "suggest_competitors_endpoint",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_competitors"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_competitors.suggest_competitors_endpoint"
+    },
+    {
+      "path": "/api/v1/library/items",
+      "name": "create_item",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.create_item"
+    },
+    {
+      "path": "/api/v1/library/items",
+      "name": "list_items",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.list_items"
+    },
+    {
+      "path": "/api/v1/library/items/{item_id}",
+      "name": "get_item",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.get_item"
+    },
+    {
+      "path": "/api/v1/library/items/{item_id}",
+      "name": "update_item",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.update_item"
+    },
+    {
+      "path": "/api/v1/library/items/{item_id}",
+      "name": "delete_item",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.delete_item"
+    },
+    {
+      "path": "/api/v1/library/items/{item_id}/versions",
+      "name": "create_version",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.create_version"
+    },
+    {
+      "path": "/api/v1/library/items/{item_id}/versions",
+      "name": "list_versions",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.list_versions"
+    },
+    {
+      "path": "/api/v1/library/versions/{version_id}",
+      "name": "get_version",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "library"
+      ],
+      "endpoint": "app.api.v1.endpoints.library.get_version"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/scans/history",
+      "name": "get_scan_history",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "scan-history"
+      ],
+      "endpoint": "app.api.v1.endpoints.scan_history.get_scan_history"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/scans/trends",
+      "name": "get_scan_trends",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "scan-history"
+      ],
+      "endpoint": "app.api.v1.endpoints.scan_history.get_scan_trends"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/scans/compare",
+      "name": "compare_scans",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "scan-history"
+      ],
+      "endpoint": "app.api.v1.endpoints.scan_history.compare_scans"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/sse/publish",
+      "name": "publish_sse_event",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "dashboard-sse"
+      ],
+      "endpoint": "app.api.v1.endpoints.dashboard_sse.publish_sse_event"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/dashboard/events",
+      "name": "stream_dashboard_events",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dashboard-sse"
+      ],
+      "endpoint": "app.api.v1.endpoints.dashboard_sse.stream_dashboard_events"
+    },
+    {
+      "path": "/api/v1/dashboard/sse/stats",
+      "name": "get_sse_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dashboard-sse"
+      ],
+      "endpoint": "app.api.v1.endpoints.dashboard_sse.get_sse_stats"
+    },
+    {
+      "path": "/api/v1/notifications/",
+      "name": "get_notifications",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "notifications"
+      ],
+      "endpoint": "app.api.v1.endpoints.notifications.get_notifications"
+    },
+    {
+      "path": "/api/v1/notifications/unread-count",
+      "name": "get_unread_count",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "notifications"
+      ],
+      "endpoint": "app.api.v1.endpoints.notifications.get_unread_count"
+    },
+    {
+      "path": "/api/v1/notifications/mark-read",
+      "name": "mark_notifications_read",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "notifications"
+      ],
+      "endpoint": "app.api.v1.endpoints.notifications.mark_notifications_read"
+    },
+    {
+      "path": "/api/v1/notifications/mark-all-read",
+      "name": "mark_all_notifications_read",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "notifications"
+      ],
+      "endpoint": "app.api.v1.endpoints.notifications.mark_all_notifications_read"
+    },
+    {
+      "path": "/api/v1/notifications/{notification_id}",
+      "name": "get_notification",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "notifications"
+      ],
+      "endpoint": "app.api.v1.endpoints.notifications.get_notification"
+    },
+    {
+      "path": "/api/v1/notifications/{notification_id}",
+      "name": "delete_notification",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "notifications"
+      ],
+      "endpoint": "app.api.v1.endpoints.notifications.delete_notification"
+    },
+    {
+      "path": "/api/v1/ai-cost/usage-stats",
+      "name": "get_ai_usage_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai_cost_optimization"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_cost_optimization.get_ai_usage_stats"
+    },
+    {
+      "path": "/api/v1/ai-cost/cost-thresholds",
+      "name": "monitor_cost_thresholds",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai_cost_optimization"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_cost_optimization.monitor_cost_thresholds"
+    },
+    {
+      "path": "/api/v1/ai-cost/recommendations",
+      "name": "get_optimization_recommendations",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai_cost_optimization"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_cost_optimization.get_optimization_recommendations"
+    },
+    {
+      "path": "/api/v1/ai-cost/check-limits",
+      "name": "check_cost_limits",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_cost_optimization"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_cost_optimization.check_cost_limits"
+    },
+    {
+      "path": "/api/v1/ai-cost/monthly-report",
+      "name": "get_monthly_cost_report",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai_cost_optimization"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_cost_optimization.get_monthly_cost_report"
+    },
+    {
+      "path": "/api/v1/competitive/content-gap-analysis",
+      "name": "get_content_gap_analysis",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "competitive_features"
+      ],
+      "endpoint": "app.api.v1.endpoints.competitive_features.get_content_gap_analysis"
+    },
+    {
+      "path": "/api/v1/competitive/serp-features",
+      "name": "get_serp_features_analysis",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "competitive_features"
+      ],
+      "endpoint": "app.api.v1.endpoints.competitive_features.get_serp_features_analysis"
+    },
+    {
+      "path": "/api/v1/competitive/performance-hub",
+      "name": "get_performance_hub",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "competitive_features"
+      ],
+      "endpoint": "app.api.v1.endpoints.competitive_features.get_performance_hub"
+    },
+    {
+      "path": "/api/v1/competitive/competitor-content",
+      "name": "get_competitor_content_analysis",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "competitive_features"
+      ],
+      "endpoint": "app.api.v1.endpoints.competitive_features.get_competitor_content_analysis"
+    },
+    {
+      "path": "/api/v1/competitive/competitive-insights",
+      "name": "get_competitive_insights",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "competitive_features"
+      ],
+      "endpoint": "app.api.v1.endpoints.competitive_features.get_competitive_insights"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/scans/latest/summary",
+      "name": "get_latest_scan_summary_for_project",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_latest_scan_summary_for_project"
+    },
+    {
+      "path": "/api/v1/scans/{scan_id}/summary",
+      "name": "get_scan_summary",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_scan_summary"
+    },
+    {
+      "path": "/api/v1/scans/{scan_id}/issues",
+      "name": "get_scan_issues",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_scan_issues"
+    },
+    {
+      "path": "/api/v1/issues/{issue_id}",
+      "name": "get_issue_detail",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_issue_detail"
+    },
+    {
+      "path": "/api/v1/actions/plan",
+      "name": "create_action_plan",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.create_action_plan"
+    },
+    {
+      "path": "/api/v1/issues/{issue_id}/evidence",
+      "name": "get_issue_evidence",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_issue_evidence"
+    },
+    {
+      "path": "/api/v1/scans/{scan_id}/issues/virtualized",
+      "name": "get_virtualized_issues",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_virtualized_issues"
+    },
+    {
+      "path": "/api/v1/artifacts/{artifact_id}/signed-url",
+      "name": "get_artifact_signed_url",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_artifact_signed_url"
+    },
+    {
+      "path": "/api/v1/scans/{scan_id}/issues/{issue_id}/chips",
+      "name": "get_issue_chips",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_issue_chips"
+    },
+    {
+      "path": "/api/v1/scans/{scan_id}/issues/bulk-action",
+      "name": "execute_bulk_action",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.execute_bulk_action"
+    },
+    {
+      "path": "/api/v1/scans/{scan_id}/issues/bulk-action-preview",
+      "name": "get_bulk_action_preview",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dcs_results"
+      ],
+      "endpoint": "app.api.v1.endpoints.dcs_results.get_bulk_action_preview"
+    },
+    {
+      "path": "/api/v1/pages/{page_id}/screenshots",
+      "name": "get_page_screenshots",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "global_screenshots"
+      ],
+      "endpoint": "app.api.v1.endpoints.global_screenshots.get_page_screenshots"
+    },
+    {
+      "path": "/api/v1/pages/screenshots/bulk",
+      "name": "get_bulk_screenshots",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "global_screenshots"
+      ],
+      "endpoint": "app.api.v1.endpoints.global_screenshots.get_bulk_screenshots"
+    },
+    {
+      "path": "/api/v1/screenshots/stats",
+      "name": "get_screenshot_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "global_screenshots"
+      ],
+      "endpoint": "app.api.v1.endpoints.global_screenshots.get_screenshot_stats"
+    },
+    {
+      "path": "/api/v1/pages/{page_id}/screenshots/refresh",
+      "name": "refresh_page_screenshots",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "global_screenshots"
+      ],
+      "endpoint": "app.api.v1.endpoints.global_screenshots.refresh_page_screenshots"
+    },
+    {
+      "path": "/api/v1/ai-insights/{insight_id}",
+      "name": "get_ai_insight_details",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "global_screenshots"
+      ],
+      "endpoint": "app.api.v1.endpoints.global_screenshots.get_ai_insight_details"
+    },
+    {
+      "path": "/api/v1/creative/generate",
+      "name": "generate_creative_image",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "creative_studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.creative_studio.generate_creative_image"
+    },
+    {
+      "path": "/api/v1/creative/generate/batch",
+      "name": "generate_batch_images",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "creative_studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.creative_studio.generate_batch_images"
+    },
+    {
+      "path": "/api/v1/creative/history",
+      "name": "get_generation_history",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "creative_studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.creative_studio.get_generation_history"
+    },
+    {
+      "path": "/api/v1/creative/stats",
+      "name": "get_generation_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "creative_studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.creative_studio.get_generation_stats"
+    },
+    {
+      "path": "/api/v1/creative/cost-calculator",
+      "name": "calculate_generation_cost",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "creative_studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.creative_studio.calculate_generation_cost"
+    },
+    {
+      "path": "/api/v1/creative/styles",
+      "name": "get_available_styles",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "creative_studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.creative_studio.get_available_styles"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/ingest",
+      "name": "ingest_content",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.ingest_content"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/search",
+      "name": "semantic_search",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.semantic_search"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/generate",
+      "name": "generate_content",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.generate_content"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/status",
+      "name": "get_memory_status",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.get_memory_status"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/reindex",
+      "name": "reindex_project_memory",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.reindex_project_memory"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/rag/sessions",
+      "name": "get_rag_sessions",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.get_rag_sessions"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/analytics",
+      "name": "get_memory_analytics",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.get_memory_analytics"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/memory/sources/{source_id}",
+      "name": "delete_memory_source",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "project_memory"
+      ],
+      "endpoint": "app.api.v1.endpoints.project_memory.delete_memory_source"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/capabilities",
+      "name": "get_agent_capabilities",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.get_agent_capabilities"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/execute",
+      "name": "execute_agent_task",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.execute_agent_task"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/content-strategy",
+      "name": "generate_content_strategy",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.generate_content_strategy"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/competitor-analysis",
+      "name": "analyze_competitors",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.analyze_competitors"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/content-gaps",
+      "name": "analyze_content_gaps",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.analyze_content_gaps"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/performance-optimization",
+      "name": "optimize_performance",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.optimize_performance"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/agent/recommendations",
+      "name": "get_agent_recommendations",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai_agent"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_agent.get_agent_recommendations"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords",
+      "name": "start_tracking_keyword",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.start_tracking_keyword"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/{keyword_id}",
+      "name": "update_tracking_keyword",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.update_tracking_keyword"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/{keyword_id}",
+      "name": "delete_tracking_keyword",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.delete_tracking_keyword"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords",
+      "name": "get_tracked_keywords",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.get_tracked_keywords"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/{keyword_id}/history",
+      "name": "get_ranking_history",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.get_ranking_history"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/{keyword_id}/check",
+      "name": "manual_rank_check",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.manual_rank_check"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/bulk-check",
+      "name": "bulk_rank_check",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.bulk_rank_check"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/{keyword_id}/competitors",
+      "name": "get_keyword_competitors",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.get_keyword_competitors"
+    },
+    {
+      "path": "/api/v1/rank-tracker/keywords/{keyword_id}/serp-features",
+      "name": "get_keyword_serp_features",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.get_keyword_serp_features"
+    },
+    {
+      "path": "/api/v1/rank-tracker/stats",
+      "name": "get_rank_tracking_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "rank_tracker"
+      ],
+      "endpoint": "app.api.v1.endpoints.rank_tracker.get_rank_tracking_stats"
+    },
+    {
+      "path": "/api/v1/keyword-research/content-gap-analysis",
+      "name": "analyze_content_gaps",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.analyze_content_gaps"
+    },
+    {
+      "path": "/api/v1/keyword-research/topic-ideas",
+      "name": "generate_topic_ideas",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.generate_topic_ideas"
+    },
+    {
+      "path": "/api/v1/keyword-research/keyword-lists",
+      "name": "create_keyword_list",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.create_keyword_list"
+    },
+    {
+      "path": "/api/v1/keyword-research/keyword-lists",
+      "name": "get_keyword_lists",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.get_keyword_lists"
+    },
+    {
+      "path": "/api/v1/keyword-research/keyword-clusters",
+      "name": "analyze_keyword_clusters",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.analyze_keyword_clusters"
+    },
+    {
+      "path": "/api/v1/keyword-research/keyword-suggestions",
+      "name": "get_keyword_suggestions",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.get_keyword_suggestions"
+    },
+    {
+      "path": "/api/v1/keyword-research/keyword-metrics",
+      "name": "get_keyword_metrics",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.get_keyword_metrics"
+    },
+    {
+      "path": "/api/v1/keyword-research/competitor-keywords",
+      "name": "get_competitor_keywords",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.get_competitor_keywords"
+    },
+    {
+      "path": "/api/v1/keyword-research/trending-keywords",
+      "name": "get_trending_keywords",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.get_trending_keywords"
+    },
+    {
+      "path": "/api/v1/keyword-research/search-intent-analysis",
+      "name": "analyze_search_intent",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "keyword_research"
+      ],
+      "endpoint": "app.api.v1.endpoints.keyword_research.analyze_search_intent"
+    },
+    {
+      "path": "/api/v1/link-building/backlink-analysis",
+      "name": "analyze_backlinks",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.analyze_backlinks"
+    },
+    {
+      "path": "/api/v1/link-building/link-intersect",
+      "name": "analyze_link_intersect",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.analyze_link_intersect"
+    },
+    {
+      "path": "/api/v1/link-building/prospect-discovery",
+      "name": "discover_prospects",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.discover_prospects"
+    },
+    {
+      "path": "/api/v1/link-building/prospects",
+      "name": "get_prospects",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.get_prospects"
+    },
+    {
+      "path": "/api/v1/link-building/campaigns",
+      "name": "create_campaign",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.create_campaign"
+    },
+    {
+      "path": "/api/v1/link-building/campaigns",
+      "name": "get_campaigns",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.get_campaigns"
+    },
+    {
+      "path": "/api/v1/link-building/campaigns/{campaign_id}/outreach",
+      "name": "execute_outreach",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.execute_outreach"
+    },
+    {
+      "path": "/api/v1/link-building/campaigns/{campaign_id}/prospects",
+      "name": "get_campaign_prospects",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.get_campaign_prospects"
+    },
+    {
+      "path": "/api/v1/link-building/broken-links",
+      "name": "find_broken_links",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.find_broken_links"
+    },
+    {
+      "path": "/api/v1/link-building/competitor-backlinks",
+      "name": "get_competitor_backlinks",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.get_competitor_backlinks"
+    },
+    {
+      "path": "/api/v1/link-building/link-building-stats",
+      "name": "get_link_building_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "link_building"
+      ],
+      "endpoint": "app.api.v1.endpoints.link_building.get_link_building_stats"
+    },
+    {
+      "path": "/api/v1/screenshots/pages/{page_id}/screenshots",
+      "name": "get_page_screenshots",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.get_page_screenshots"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/bulk",
+      "name": "get_bulk_screenshots",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.get_bulk_screenshots"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/stats",
+      "name": "get_screenshot_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.get_screenshot_stats"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/{screenshot_id}/refresh",
+      "name": "refresh_screenshot",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.refresh_screenshot"
+    },
+    {
+      "path": "/api/v1/screenshots/ai-insights/{insight_id}/details",
+      "name": "get_ai_insight_details",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.get_ai_insight_details"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/analyze",
+      "name": "analyze_screenshot_with_ai",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.analyze_screenshot_with_ai"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/search",
+      "name": "search_screenshots",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.search_screenshots"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/compare",
+      "name": "compare_screenshots",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.compare_screenshots"
+    },
+    {
+      "path": "/api/v1/screenshots/screenshots/timeline/{page_id}",
+      "name": "get_screenshot_timeline",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "screenshot_viewer"
+      ],
+      "endpoint": "app.api.v1.endpoints.screenshot_viewer.get_screenshot_timeline"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/gsc/top-keywords",
+      "name": "get_top_keywords",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "gsc"
+      ],
+      "endpoint": "app.api.v1.endpoints.gsc.get_top_keywords"
+    },
+    {
+      "path": "/api/v1/projects/{project_id}/activities",
+      "name": "read_project_activities",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "activities"
+      ],
+      "endpoint": "app.api.v1.endpoints.activities.read_project_activities"
+    },
+    {
+      "path": "/api/v1/content-planner/projects/{project_id}/briefs",
+      "name": "create_content_brief",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "content-planner"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_planner.create_content_brief"
+    },
+    {
+      "path": "/api/v1/content-planner/projects/{project_id}/briefs",
+      "name": "list_content_briefs",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-planner"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_planner.list_content_briefs"
+    },
+    {
+      "path": "/api/v1/content-planner/briefs/{brief_id}",
+      "name": "get_content_brief",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-planner"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_planner.get_content_brief"
+    },
+    {
+      "path": "/api/v1/content-planner/briefs/{brief_id}",
+      "name": "update_content_brief",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "content-planner"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_planner.update_content_brief"
+    },
+    {
+      "path": "/api/v1/content-planner/briefs/{brief_id}/drafts",
+      "name": "create_content_draft",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "content-planner"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_planner.create_content_draft"
+    },
+    {
+      "path": "/api/v1/content-planner/briefs/{brief_id}/drafts",
+      "name": "list_content_drafts",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-planner"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_planner.list_content_drafts"
+    },
+    {
+      "path": "/api/v1/social-ads/projects/{project_id}/social-planner",
+      "name": "get_social_calendar",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "social-ads"
+      ],
+      "endpoint": "app.api.v1.endpoints.social_ads.get_social_calendar"
+    },
+    {
+      "path": "/api/v1/social-ads/projects/{project_id}/social-planner/campaigns",
+      "name": "create_social_campaign",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "social-ads"
+      ],
+      "endpoint": "app.api.v1.endpoints.social_ads.create_social_campaign"
+    },
+    {
+      "path": "/api/v1/content-repurpose/projects/{project_id}/repurpose-jobs",
+      "name": "create_repurposing_job",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "content-repurpose"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_repurpose.create_repurposing_job"
+    },
+    {
+      "path": "/api/v1/content-repurpose/projects/{project_id}/repurpose-jobs",
+      "name": "list_repurposing_jobs",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-repurpose"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_repurpose.list_repurposing_jobs"
+    },
+    {
+      "path": "/api/v1/content-repurpose/repurpose-jobs/{job_id}",
+      "name": "get_repurposing_job",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-repurpose"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_repurpose.get_repurposing_job"
+    },
+    {
+      "path": "/api/v1/market-research/projects/{project_id}/market-explorer",
+      "name": "explore_market",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-research"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_research.explore_market"
+    },
+    {
+      "path": "/api/v1/market-research/projects/{project_id}/market-reports",
+      "name": "list_market_reports",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-research"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_research.list_market_reports"
+    },
+    {
+      "path": "/api/v1/market-research/market-reports/{report_id}",
+      "name": "get_market_report",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-research"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_research.get_market_report"
+    },
+    {
+      "path": "/api/v1/market-research/projects/{project_id}/competitor-analysis",
+      "name": "analyze_competitors",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-research"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_research.analyze_competitors"
+    },
+    {
+      "path": "/api/v1/content-audit/projects/{project_id}/content-audits",
+      "name": "create_content_audit",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.create_content_audit"
+    },
+    {
+      "path": "/api/v1/content-audit/projects/{project_id}/content-audits",
+      "name": "list_content_audits",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.list_content_audits"
+    },
+    {
+      "path": "/api/v1/content-audit/content-audits/{audit_id}",
+      "name": "get_content_audit",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.get_content_audit"
+    },
+    {
+      "path": "/api/v1/content-audit/content-audits/{audit_id}/results",
+      "name": "get_audit_results",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.get_audit_results"
+    },
+    {
+      "path": "/api/v1/content-audit/content-audits/{audit_id}/insights",
+      "name": "get_audit_insights",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.get_audit_insights"
+    },
+    {
+      "path": "/api/v1/content-audit/content-audits/{audit_id}",
+      "name": "delete_content_audit",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.delete_content_audit"
+    },
+    {
+      "path": "/api/v1/content-audit/content-audits/{audit_id}/cancel",
+      "name": "cancel_content_audit",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "content-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.content_audit.cancel_content_audit"
+    },
+    {
+      "path": "/api/v1/health",
+      "name": "health_check",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "health"
+      ],
+      "endpoint": "app.api.v1.endpoints.health.health_check"
+    },
+    {
+      "path": "/api/v1/health/detailed",
+      "name": "detailed_health_check",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "health"
+      ],
+      "endpoint": "app.api.v1.endpoints.health.detailed_health_check"
+    },
+    {
+      "path": "/api/v1/health/ready",
+      "name": "readiness_check",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "health"
+      ],
+      "endpoint": "app.api.v1.endpoints.health.readiness_check"
+    },
+    {
+      "path": "/api/v1/health/live",
+      "name": "liveness_check",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "health"
+      ],
+      "endpoint": "app.api.v1.endpoints.health.liveness_check"
+    },
+    {
+      "path": "/api/v1/ai-assistant/conversations",
+      "name": "create_conversation",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai-assistant"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_assistant.create_conversation"
+    },
+    {
+      "path": "/api/v1/ai-assistant/conversations",
+      "name": "list_conversations",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai-assistant"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_assistant.list_conversations"
+    },
+    {
+      "path": "/api/v1/ai-assistant/conversations/{conversation_id}",
+      "name": "get_conversation",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai-assistant"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_assistant.get_conversation"
+    },
+    {
+      "path": "/api/v1/ai-assistant/conversations/{conversation_id}/messages",
+      "name": "send_message",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai-assistant"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_assistant.send_message"
+    },
+    {
+      "path": "/api/v1/ai-assistant/conversations/{conversation_id}/end",
+      "name": "end_conversation",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "ai-assistant"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_assistant.end_conversation"
+    },
+    {
+      "path": "/api/v1/ai-assistant/conversations/{conversation_id}/title",
+      "name": "update_conversation_title",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "ai-assistant"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_assistant.update_conversation_title"
+    },
+    {
+      "path": "/api/v1/asset-library/upload",
+      "name": "upload_asset",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.upload_asset"
+    },
+    {
+      "path": "/api/v1/asset-library/assets",
+      "name": "list_assets",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.list_assets"
+    },
+    {
+      "path": "/api/v1/asset-library/assets/{asset_id}",
+      "name": "get_asset",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.get_asset"
+    },
+    {
+      "path": "/api/v1/asset-library/assets/{asset_id}",
+      "name": "update_asset",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.update_asset"
+    },
+    {
+      "path": "/api/v1/asset-library/assets/{asset_id}",
+      "name": "delete_asset",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.delete_asset"
+    },
+    {
+      "path": "/api/v1/asset-library/assets/{asset_id}/download",
+      "name": "download_asset",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.download_asset"
+    },
+    {
+      "path": "/api/v1/asset-library/folders",
+      "name": "create_folder",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.create_folder"
+    },
+    {
+      "path": "/api/v1/asset-library/folders",
+      "name": "list_folders",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.list_folders"
+    },
+    {
+      "path": "/api/v1/asset-library/collections",
+      "name": "create_collection",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.create_collection"
+    },
+    {
+      "path": "/api/v1/asset-library/collections",
+      "name": "list_collections",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "asset-library"
+      ],
+      "endpoint": "app.api.v1.endpoints.asset_library.list_collections"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions",
+      "name": "create_writing_session",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.create_writing_session"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions",
+      "name": "list_writing_sessions",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.list_writing_sessions"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions/{session_id}",
+      "name": "get_writing_session",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.get_writing_session"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions/{session_id}",
+      "name": "update_writing_session",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.update_writing_session"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions/{session_id}/ai-assist",
+      "name": "get_ai_assistance",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.get_ai_assistance"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions/{session_id}/score",
+      "name": "score_content",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.score_content"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions/{session_id}/versions",
+      "name": "get_session_versions",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.get_session_versions"
+    },
+    {
+      "path": "/api/v1/ai-writer/templates",
+      "name": "list_content_templates",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.list_content_templates"
+    },
+    {
+      "path": "/api/v1/ai-writer/sessions/{session_id}",
+      "name": "delete_writing_session",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "ai-writer-studio"
+      ],
+      "endpoint": "app.api.v1.endpoints.ai_writer_studio.delete_writing_session"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks",
+      "name": "create_data_bank",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.create_data_bank"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks",
+      "name": "list_data_banks",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.list_data_banks"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}",
+      "name": "get_data_bank",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.get_data_bank"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}",
+      "name": "update_data_bank",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.update_data_bank"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}",
+      "name": "delete_data_bank",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.delete_data_bank"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/artifacts",
+      "name": "upload_artifact",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.upload_artifact"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/artifacts",
+      "name": "list_artifacts",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.list_artifacts"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/artifacts/{artifact_id}",
+      "name": "download_artifact",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.download_artifact"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/manifests",
+      "name": "create_manifest",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.create_manifest"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/manifests",
+      "name": "list_manifests",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.list_manifests"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/manifests/{manifest_id}/verify",
+      "name": "verify_manifest",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.verify_manifest"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/storage/quota",
+      "name": "get_storage_quota",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.get_storage_quota"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/storage/quota/refresh",
+      "name": "refresh_quota_usage",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.refresh_quota_usage"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/storage/stats",
+      "name": "get_storage_stats",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.get_storage_stats"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/storage/optimize",
+      "name": "get_cost_optimization_recommendations",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.get_cost_optimization_recommendations"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/data-banks/{bank_id}/migrate",
+      "name": "migrate_data_bank_tier",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.migrate_data_bank_tier"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/storage/migrations",
+      "name": "list_migration_jobs",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.list_migration_jobs"
+    },
+    {
+      "path": "/api/v1/data-banks/projects/{project_id}/storage/cleanup",
+      "name": "cleanup_expired_data",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "data-banks"
+      ],
+      "endpoint": "app.api.v1.endpoints.data_banks.cleanup_expired_data"
+    },
+    {
+      "path": "/api/v1/security/auth/login-check",
+      "name": "check_login_security",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.check_login_security"
+    },
+    {
+      "path": "/api/v1/security/auth/record-login",
+      "name": "record_login_attempt",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.record_login_attempt"
+    },
+    {
+      "path": "/api/v1/security/admin/accounts/locked",
+      "name": "list_locked_accounts",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.list_locked_accounts"
+    },
+    {
+      "path": "/api/v1/security/admin/accounts/{user_id}/unlock",
+      "name": "unlock_user_account",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.unlock_user_account"
+    },
+    {
+      "path": "/api/v1/security/users/{user_id}/login-history",
+      "name": "get_user_login_history",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.get_user_login_history"
+    },
+    {
+      "path": "/api/v1/security/users/me/login-history",
+      "name": "get_my_login_history",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.get_my_login_history"
+    },
+    {
+      "path": "/api/v1/security/admin/security/events",
+      "name": "list_security_events",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.list_security_events"
+    },
+    {
+      "path": "/api/v1/security/admin/security/alerts",
+      "name": "list_security_alerts",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.list_security_alerts"
+    },
+    {
+      "path": "/api/v1/security/admin/security/alerts/{alert_id}",
+      "name": "update_security_alert",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.update_security_alert"
+    },
+    {
+      "path": "/api/v1/security/audit/record",
+      "name": "record_audit_event",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.record_audit_event"
+    },
+    {
+      "path": "/api/v1/security/admin/audit/trail",
+      "name": "get_audit_trail",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.get_audit_trail"
+    },
+    {
+      "path": "/api/v1/security/users/me/audit/trail",
+      "name": "get_my_audit_trail",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.get_my_audit_trail"
+    },
+    {
+      "path": "/api/v1/security/admin/security/dashboard",
+      "name": "get_security_dashboard",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.get_security_dashboard"
+    },
+    {
+      "path": "/api/v1/security/admin/security/metrics",
+      "name": "get_security_metrics",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.get_security_metrics"
+    },
+    {
+      "path": "/api/v1/security/admin/security/bulk-action",
+      "name": "perform_bulk_security_action",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "security-audit"
+      ],
+      "endpoint": "app.api.v1.endpoints.security_audit.perform_bulk_security_action"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses",
+      "name": "create_market_analysis",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.create_market_analysis"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}",
+      "name": "get_market_analysis",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_market_analysis"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/progress",
+      "name": "get_analysis_progress",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_analysis_progress"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/events",
+      "name": "stream_analysis_events",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.stream_analysis_events"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses",
+      "name": "list_market_analyses",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.list_market_analyses"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}",
+      "name": "update_market_analysis",
+      "methods": [
+        "PUT"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.update_market_analysis"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}",
+      "name": "delete_market_analysis",
+      "methods": [
+        "DELETE"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.delete_market_analysis"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/reanalyze",
+      "name": "reanalyze_market",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.reanalyze_market"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/competitors",
+      "name": "add_competitor_analysis",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.add_competitor_analysis"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/competitors/map",
+      "name": "get_competitor_map",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_competitor_map"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/trends",
+      "name": "get_trend_analysis",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_trend_analysis"
+    },
+    {
+      "path": "/api/v1/market-explorer/analyses/{explorer_id}/opportunities",
+      "name": "get_opportunity_matrix",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_opportunity_matrix"
+    },
+    {
+      "path": "/api/v1/market-explorer/dashboard",
+      "name": "get_market_dashboard",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_market_dashboard"
+    },
+    {
+      "path": "/api/v1/market-explorer/metrics",
+      "name": "get_market_metrics",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.get_market_metrics"
+    },
+    {
+      "path": "/api/v1/market-explorer/bulk-actions",
+      "name": "bulk_market_actions",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.bulk_market_actions"
+    },
+    {
+      "path": "/api/v1/market-explorer/export",
+      "name": "export_market_data",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.export_market_data"
+    },
+    {
+      "path": "/api/v1/market-explorer/export/{export_id}/download",
+      "name": "download_market_export",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.download_market_export"
+    },
+    {
+      "path": "/api/v1/market-explorer/health",
+      "name": "market_explorer_health",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "market-explorer"
+      ],
+      "endpoint": "app.api.v1.endpoints.market_explorer.market_explorer_health"
+    },
+    {
+      "path": "/api/v1/dev/status",
+      "name": "get_dev_status",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dev-status"
+      ],
+      "endpoint": "app.api.v1.endpoints.dev_status.get_dev_status"
+    },
+    {
+      "path": "/api/v1/dev/mock-data",
+      "name": "get_mock_data",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dev-status"
+      ],
+      "endpoint": "app.api.v1.endpoints.dev_status.get_mock_data"
+    },
+    {
+      "path": "/api/v1/dev/simulate-payment",
+      "name": "simulate_payment_completion",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "dev-status"
+      ],
+      "endpoint": "app.api.v1.endpoints.dev_status.simulate_payment_completion"
+    },
+    {
+      "path": "/api/v1/dev/simulate-scan",
+      "name": "simulate_scan_progress",
+      "methods": [
+        "POST"
+      ],
+      "tags": [
+        "dev-status"
+      ],
+      "endpoint": "app.api.v1.endpoints.dev_status.simulate_scan_progress"
+    },
+    {
+      "path": "/api/v1/dev/health",
+      "name": "health_check",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "dev-status"
+      ],
+      "endpoint": "app.api.v1.endpoints.dev_status.health_check"
+    },
+    {
+      "path": "/",
+      "name": "root",
+      "methods": [
+        "GET"
+      ],
+      "tags": [
+        "Default"
+      ],
+      "endpoint": "app.main.root"
+    },
+    {
+      "path": "/metrics",
+      "name": "metrics",
+      "methods": [
+        "GET"
+      ],
+      "tags": [],
+      "endpoint": "app.main.metrics"
+    }
+  ]
+}

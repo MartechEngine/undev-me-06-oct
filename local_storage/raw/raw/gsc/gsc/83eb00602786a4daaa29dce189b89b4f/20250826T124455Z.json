@@ -1,0 +1,1 @@
+{"provider":"gsc","endpoint":"gsc","ok":true,"input":{"site":"https://example.com/","start_date":"2024-02-01","end_date":"2024-02-29","dimensions":["query"]},"rows":[{"keys":["example"],"clicks":10,"impressions":100,"ctr":0.1,"position":5.0},{"keys":["engine"],"clicks":5,"impressions":50,"ctr":0.1,"position":8.0}]}

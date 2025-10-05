@@ -1,0 +1,1 @@
+{"provider":"crawl","endpoint":"crawl","ok":true,"input":{"url":"https://example.com/","depth":1},"pages":[{"url":"https://example.com/","status":200,"links":["https://example.com/about","https://example.com/contact"]}]}

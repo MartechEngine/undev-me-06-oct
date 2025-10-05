@@ -1,0 +1,139 @@
+# Martech Engine DCS Scoring Rules Catalog
+
+version: "1.0"
+scoring_version: "scoring_v1"
+description: "Comprehensive Digital Content Score (DCS) rules for SEO analysis"
+
+pillars:
+  technical:
+    weight: 0.3
+    description: "Technical SEO and performance metrics"
+    rules:
+      performance_score:
+        name: "Performance Score"
+        description: "Lighthouse performance score"
+        source: "psi"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.4
+        formula: "direct_value"
+        
+      crawlable_pages:
+        name: "Crawlable Pages"
+        description: "Percentage of pages returning 2xx-3xx status"
+        source: "crawl"
+        type: "percentage"
+        weight: 0.3
+        formula: "crawlable_ratio * 100"
+        
+      mobile_friendly:
+        name: "Mobile Friendly"
+        description: "Mobile usability score"
+        source: "psi"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.3
+        formula: "psi_mobile_score"
+        enabled: true
+
+  content:
+    weight: 0.25
+    description: "Content quality and optimization"
+    rules:
+      title_presence:
+        name: "Title Tags"
+        description: "Percentage of pages with title tags"
+        source: "crawl"
+        type: "percentage"
+        weight: 0.4
+        formula: "pages_with_title / total_pages * 100"
+        
+      meta_description:
+        name: "Meta Descriptions"
+        description: "Percentage of pages with meta descriptions"
+        source: "crawl"
+        type: "percentage"
+        weight: 0.4
+        formula: "pages_with_meta / total_pages * 100"
+        
+      content_length:
+        name: "Content Length"
+        description: "Average content length score"
+        source: "crawl"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.2
+        formula: "min(100, avg_content_length / 1000)"
+        enabled: true
+
+  authority:
+    weight: 0.25
+    description: "Domain authority and backlink profile"
+    rules:
+      serp_position:
+        name: "SERP Position"
+        description: "Average SERP position for tracked keywords"
+        source: "serp"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.5
+        formula: "max(0, 100 - avg_position * 10)"
+        
+      backlinks:
+        name: "Backlink Count"
+        description: "Number of referring domains"
+        source: "backlinks"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.3
+        formula: "min(100, backlinks_count / 10)"
+        enabled: true
+        
+      gsc_clicks:
+        name: "GSC Clicks"
+        description: "Total clicks from Google Search Console"
+        source: "gsc"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.2
+        formula: "min(100, total_clicks / 100)"
+        enabled: true
+
+  experience:
+    weight: 0.15
+    description: "User experience and accessibility"
+    rules:
+      accessibility:
+        name: "Accessibility Score"
+        description: "Lighthouse accessibility score"
+        source: "psi"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.5
+        formula: "direct_value"
+        
+      best_practices:
+        name: "Best Practices"
+        description: "Lighthouse best practices score"
+        source: "psi"
+        type: "numeric"
+        range: [0, 100]
+        weight: 0.5
+        formula: "direct_value"
+
+  schema:
+    weight: 0.05
+    description: "Structured data implementation"
+    rules:
+      structured_data:
+        name: "Structured Data"
+        description: "Percentage of pages with structured data"
+        source: "crawl"
+        type: "percentage"
+        weight: 1.0
+        formula: "pages_with_schema / total_pages * 100"
+
+metadata:
+  created_at: "2025-08-28"
+  author: "Martech Engine"
+  notes: "Initial rule catalog for DCS scoring v1"

@@ -1,0 +1,107 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_DB: martech_engine_dev
+      POSTGRES_USER: dev_user
+      POSTGRES_PASSWORD: dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev_user -d martech_engine_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - ENVIRONMENT=development
+      - DATABASE_URL=postgresql://dev_user:dev_password@postgres:5432/martech_engine_dev
+      - REDIS_URL=redis://redis:6379
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - FRONTEND_URL=http://localhost:3000
+      - DEV_MODE=true
+      - USE_LOCAL_LLM=true
+      - LOCAL_LLM_PROVIDER=ollama
+      - LOCAL_LLM_BASE_URL=http://host.docker.internal:11434
+      - LOCAL_LLM_TEXT_MODEL=llama3.1:8b-instruct-q4_K_M
+      - LOCAL_LLM_EMBEDDINGS_MODEL=nomic-embed-text
+      - SKIP_EMAIL_VERIFICATION=true
+      - AUTO_VERIFY_USERS=true
+      - MAILHOG_HOST=mailhog
+      - MAILHOG_PORT=1025
+      - PYTHONUNBUFFERED=1
+      - IMPORTS_SIMULATE_IN_APP=false
+      - USE_RAG_API=true
+      - RAG_API_BASE_URL=http://rag-api:8100
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./backend:/app
+    environment:
+      - ENVIRONMENT=development
+      - DATABASE_URL=postgresql://dev_user:dev_password@postgres:5432/martech_engine_dev
+      - REDIS_URL=redis://redis:6379
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - USE_MOCK_EMAIL_SERVICE=true
+      - MAILHOG_HOST=mailhog
+      - MAILHOG_PORT=1025
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A app.worker.celery worker -l info
+
+  rag-api:
+    build:
+      context: ./rag-api
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./rag-api:/app
+    environment:
+      - RAG_DB_URL=postgresql://dev_user:dev_password@postgres:5432/martech_engine_dev
+      - EMBEDDINGS_PROVIDER=ollama
+      - EMBEDDINGS_MODEL=nomic-embed-text
+      - VECTOR_DIM=768
+      - LOG_LEVEL=DEBUG
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:

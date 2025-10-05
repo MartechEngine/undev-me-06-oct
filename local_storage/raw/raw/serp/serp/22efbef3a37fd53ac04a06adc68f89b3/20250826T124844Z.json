@@ -1,0 +1,1 @@
+{"provider":"serp","endpoint":"serp","ok":true,"input":{"q":"test query","engine":"google","location":"US"},"results":[{"title":"Result 1 for test query","url":"https://example.com/1"},{"title":"Result 2 for test query","url":"https://example.com/2"},{"title":"Result 3 for test query","url":"https://example.com/3"}]}

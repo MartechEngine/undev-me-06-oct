@@ -1,0 +1,3 @@
+# Ignore uploaded CSVs and temp files
+/uploads/
+/local_storage/
